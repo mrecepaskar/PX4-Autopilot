@@ -179,13 +179,16 @@ void FwLateralLongitudinalControl::Run()
 
 		update_control_state(now);
 
-		if (_control_mode_sub.get().flag_control_manual_enabled && _control_mode_sub.get().flag_control_altitude_enabled
-		    && _local_pos.z_reset_counter != _z_reset_counter) {
-			if (_control_mode_sub.get().flag_control_altitude_enabled && _local_pos.z_reset_counter != _z_reset_counter) {
-				// make TECS accept step in altitude and demanded altitude
-				_tecs.handle_alt_step(_long_control_state.altitude_msl, _long_control_state.height_rate);
-			}
+		// sim-lab: TECS part of upstream PX4#29078 (f41ad4397e). The first origin altitude moves the AMSL altitude
+		// without a vertical position reset; carry such steps (and estimator z resets) over to the TECS altitude
+		// reference, which otherwise keeps tracking the pre-origin altitude (0 m) and dives towards it.
+		const bool reference_altitude_moved = fabsf(_reference_altitude - _reference_altitude_prev) > FLT_EPSILON;
+
+		if ((_local_pos.z_reset_counter != _z_reset_counter) || reference_altitude_moved) {
+			_tecs.handle_alt_step(_long_control_state.altitude_msl, _long_control_state.height_rate);
 		}
+
+		_reference_altitude_prev = _reference_altitude;
 
 		const bool should_run = (_control_mode_sub.get().flag_control_position_enabled ||
 					 _control_mode_sub.get().flag_control_velocity_enabled ||
@@ -588,6 +591,7 @@ void FwLateralLongitudinalControl::updateAltitudeAndHeightRate() {
 		ref_alt = _local_pos.ref_alt;
 	}
 
+	_reference_altitude = ref_alt;
 	_long_control_state.altitude_msl = -_local_pos.z + ref_alt; // Altitude AMSL in meters
 	_long_control_state.height_rate = -_local_pos.vz;
 

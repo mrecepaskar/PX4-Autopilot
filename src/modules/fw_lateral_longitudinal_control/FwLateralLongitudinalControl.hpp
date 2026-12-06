@@ -175,6 +175,8 @@ private:
 
 	hrt_abstime _last_time_loop_ran{};
 	uint8_t _z_reset_counter{UINT8_C(0)};
+	float _reference_altitude{0.f};      // origin altitude used for altitude_msl [m AMSL]
+	float _reference_altitude_prev{0.f};
 	uint64_t _time_airspeed_last_valid{UINT64_C(0)};
 	float _air_density{atmosphere::kAirDensitySeaLevelStandardAtmos};
 	// Smooths changes in the altitude tracking error time constant value
