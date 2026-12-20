@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mrecepaskar/PX4-Autopilot/releases"><img src="https://img.shields.io/github/v/release/mrecepaskar/PX4-Autopilot?label=release" alt="Release"></a>
+  <a href="https://github.com/mrecepaskar/PX4-Autopilot/releases"><img src="https://img.shields.io/github/v/release/mrecepaskar/PX4-Autopilot?display_name=release&label=release" alt="Release"></a>
   <a href="https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0"><img src="https://img.shields.io/badge/based%20on-PX4%20v1.18.0-blue" alt="Based on PX4 v1.18.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-BSD--3--Clause-green" alt="License"></a>
 </p>
