@@ -24,7 +24,7 @@ This repository is my own line of [PX4](https://github.com/PX4/PX4-Autopilot), t
 - **On top of it:** fixes I found and verified in simulation, one commit each.
 - **From here on:** my own development continues on `main`. It does not track upstream PX4 release by release; useful upstream fixes are brought in selectively.
 
-It is the flight stack used in the **Robotics Sim Lab** series, where we build a full drone simulation lab (Ubuntu 24.04, Gazebo Harmonic, PX4, ROS 2 Jazzy) from scratch.
+It is the flight stack used in the **[Drone Sim Lab](https://github.com/mrecepaskar/drone-sim-lab)** series, where we build a full drone simulation lab (Ubuntu 24.04, Gazebo Harmonic, PX4, ROS 2 Jazzy) from scratch.
 
 ## Releases
 
