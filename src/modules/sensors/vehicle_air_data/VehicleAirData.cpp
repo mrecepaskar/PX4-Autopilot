@@ -357,8 +357,10 @@ bool VehicleAirData::UpdateRelativeCalibrations(const hrt_abstime time_now_us)
 			    && _calibration[instance].device_id() != 0
 			    && _data_sum_count[instance] > 0) {
 				const float pressure_secondary = _data_sum[instance] / _data_sum_count[instance];
-				const float new_offset = pressure_secondary - pressure_primary + _calibration[instance].offset();
-				_calibration[instance].set_offset(new_offset);
+				const float offset_change = pressure_secondary - pressure_primary;
+				_calibration[instance].set_offset(_calibration[instance].offset() + offset_change);
+				// samples accumulated so far were corrected with the old offset
+				_data_sum[instance] -= offset_change * _data_sum_count[instance];
 				_calibration[instance].ParametersSave(instance);
 				param_notify_changes();
 			}
@@ -563,6 +565,9 @@ bool VehicleAirData::BaroGNSSAltitudeOffset()
 	for (int instance = 0; instance < MAX_SENSOR_COUNT; ++instance) {
 		if (_calibration[instance].device_id() != 0 && _data_sum_count[instance] > 0) {
 			_calibration[instance].set_offset(_calibration[instance].offset() + offset);
+			// Samples accumulated so far were corrected with the old offset. Without this the next
+			// published value is a mix of both, and the estimator resets its baro bias to it.
+			_data_sum[instance] -= offset * _data_sum_count[instance];
 			_calibration[instance].ParametersSave(instance);
 			param_notify_changes();
 		}
